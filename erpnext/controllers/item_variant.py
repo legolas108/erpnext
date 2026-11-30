@@ -562,7 +562,7 @@ def copy_field_to_variant(item, variant, field):
 	if variant.get(field.fieldname) == item.get(field.fieldname):
 		return
 
-	if field.fieldtype != "Table":
+	if field.fieldtype not in ("Table", "Table MultiSelect"):
 		variant.set(field.fieldname, item.get(field.fieldname))
 		return
 
