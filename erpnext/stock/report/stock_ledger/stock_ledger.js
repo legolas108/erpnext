@@ -131,8 +131,12 @@ frappe.query_reports["Stock Ledger"] = {
 		if (column.fieldname === "item_code" && value)  // do not replace ID with full name
 			value = `<a href="/app/item/${encodeURIComponent(value)}" data-doctype="Item" ` +
 				`data-name="${frappe.utils.escape_html(value)}">${frappe.utils.escape_html(value)}</a>`;
-		else
+		else {
 			value = default_formatter(value, row, column, data);
+			if (data && data.stock_ledger_entry && column.fieldname == erpnext.stock_ledger_rate_column(data)) {
+				value = erpnext.stock_ledger_explain_link(value, data);
+			}
+		}
 
 		if (column.fieldname == "out_qty" && data && data.out_qty < 0) {
 			value = "<span style='color:red'>" + value + "</span>";
@@ -149,6 +153,25 @@ frappe.query_reports["Stock Ledger"] = {
 			frappe.set_route("query-report", "Stock Balance", filters);
 		});
 	},
+};
+
+erpnext.stock_ledger_rate_column = function (data) {
+	return data.out_qty < 0 ? "in_out_rate" : "incoming_rate";
+};
+
+erpnext.stock_ledger_explain_link = function (value, data) {
+	const params = new URLSearchParams({
+		item_code: data.item_code,
+		warehouse: data.warehouse,
+		entry: data.stock_ledger_entry,
+	});
+	const title = __("How was this calculated?");
+	const icon = frappe.utils.icon("info", "xs");
+	const link = `<a href="${frappe.router.make_url([
+		"valuation-rate-breakdown",
+	])}?${params}" title="${title}" aria-label="${title}" class="d-inline-flex flex-shrink-0">${icon}</a>`;
+	const text = $("<div>").html(value).text();
+	return `<div class="d-flex align-items-center justify-content-end" style="gap: 4px">${link}<span class="ellipsis">${text}</span></div>`;
 };
 
 erpnext.utils.add_inventory_dimensions("Stock Ledger", 10);
