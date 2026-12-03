@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\": \"V6zciQZTEO\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Items\", \"col\": 3}}, {\"id\": \"ilJ8CQlrZw\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Work Orders\", \"col\": 3}}, {\"id\": \"oY-55Wg1Qr\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Orders\", \"col\": 3}}, {\"id\": \"tQCVrhN7R0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Item Purchase Orders\", \"col\": 3}}, {\"id\": \"naNsvWxXbk\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock Entry (Loss,...)\", \"col\": 3}}, {\"id\": \"vx7vzNCJn7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock Reconciliations\", \"col\": 3}}, {\"id\": \"fVow6Yu1rV\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock Ledger\", \"col\": 3}}, {\"id\": \"EHw2jONRcE\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock Balance\", \"col\": 3}}, {\"id\": \"gXQjNiaBp2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Suppliers\", \"col\": 3}}, {\"id\": \"HWdZ3nhpLh\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customers\", \"col\": 3}}]",
+ "content": "[{\"id\": \"V6zciQZTEO\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Items\", \"col\": 3}}, {\"id\": \"MhNS5lDXWX\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Product Bundles\", \"col\": 3}}, {\"id\": \"nw5MiR9NJ-\", \"type\": \"spacer\", \"data\": {\"col\": 6}}, {\"id\": \"ilJ8CQlrZw\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Work Orders\", \"col\": 3}}, {\"id\": \"oY-55Wg1Qr\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Orders\", \"col\": 3}}, {\"id\": \"tQCVrhN7R0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Item Purchase Orders\", \"col\": 3}}, {\"id\": \"uzf7InC5Ea\", \"type\": \"spacer\", \"data\": {\"col\": 3}}, {\"id\": \"naNsvWxXbk\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock Entry (Loss,...)\", \"col\": 3}}, {\"id\": \"vx7vzNCJn7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock Reconciliations\", \"col\": 3}}, {\"id\": \"fVow6Yu1rV\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock Ledger\", \"col\": 3}}, {\"id\": \"EHw2jONRcE\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock Balance\", \"col\": 3}}, {\"id\": \"gXQjNiaBp2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Suppliers\", \"col\": 3}}, {\"id\": \"HWdZ3nhpLh\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customers\", \"col\": 3}}]",
  "creation": "2020-01-23 13:46:38.833076",
  "custom_blocks": [],
  "docstatus": 0,
@@ -12,7 +12,7 @@
  "is_hidden": 0,
  "label": "Home",
  "links": [],
- "modified": "2026-11-06 08:16:26.351466",
+ "modified": "2026-12-03 11:10:28.377422",
  "modified_by": "Administrator",
  "module": "Setup",
  "name": "Home",
@@ -20,18 +20,7 @@
  "owner": "Administrator",
  "parent_page": "",
  "public": 1,
- "quick_lists": [
-  {
-   "document_type": "Sales Invoice",
-   "label": "Overdue Sales Invoices",
-   "quick_list_filter": "{\"status\":[\"=\",\"Overdue\"]}"
-  },
-  {
-   "document_type": "ToDo",
-   "label": "Open ToDos",
-   "quick_list_filter": "{\"status\":[\"=\",\"Open\"]}"
-  }
- ],
+ "quick_lists": [],
  "restrict_to_domain": "",
  "roles": [
   {
@@ -53,6 +42,14 @@
    "doc_view": "Report Builder",
    "label": "Work Orders",
    "link_to": "Work Order",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "Report Builder",
+   "label": "Product Bundles",
+   "link_to": "Product Bundle",
    "stats_filter": "[]",
    "type": "DocType"
   },
